@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "Author": {
+      "title": "Author",
+      "type": "object",
+      "description": "Represents the author, Jane Austen, and her associated details.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the author."
+        },
+        "birthDate": {
+          "type": "string",
+          "description": "The birth date of the author.",
+          "format": "date"
+        },
+        "deathDate": {
+          "type": "string",
+          "description": "The death date of the author.",
+          "format": "date"
+        },
+        "biography": {
+          "type": "string",
+          "description": "A biography of the author."
+        }
+      },
+      "required": [
+        "name",
+        "birthDate",
+        "deathDate",
+        "biography"
+      ]
+    },
+    "Book": {
+      "title": "Book",
+      "type": "object",
+      "description": "Represents the book, Pride and Prejudice, and its details.",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Reference to the Author entity. (Relationship: Author 1:N Book)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the book."
+        },
+        "publicationDate": {
+          "type": "string",
+          "description": "The publication date of the book.",
+          "format": "date"
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the book."
+        }
+      },
+      "required": [
+        "authorId",
+        "title",
+        "publicationDate",
+        "description"
+      ]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "type": "object",
+      "description": "Represents a question in the AustenVerse quiz.",
+      "properties": {
+        "questionText": {
+          "type": "string",
+          "description": "The text of the quiz question."
+        },
+        "questionType": {
+          "type": "string",
+          "description": "The type of question (e.g., multiple choice, true/false).",
+          "enum": [
+            "multiple-choice",
+            "true-false"
+          ]
+        },
+        "correctAnswer": {
+          "type": "string",
+          "description": "The correct answer to the quiz question."
+        },
+        "possibleAnswers": {
+          "type": "array",
+          "description": "Possible answers presented to the user.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "questionText",
+        "questionType",
+        "correctAnswer"
+      ]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "type": "object",
+      "description": "Represents the results of a user's attempt at the AustenVerse quiz.",
+      "properties": {
+        "playerName": {
+          "type": "string",
+          "description": "The name of the player who took the quiz."
+        },
+        "score": {
+          "type": "number",
+          "description": "The number of correct answers."
+        },
+        "timeTaken": {
+          "type": "number",
+          "description": "The time taken to complete the quiz, in seconds."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "The date and time the quiz was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "playerName",
+        "score",
+        "timeTaken",
+        "submissionDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "anonymous",
+      "password"
+    ]
+  },
+  "firestore": {
+    "/authors/{authorId}": {
+      "schema": {
+        "$ref": "#/entities/Author"
+      },
+      "description": "Stores information about authors."
+    },
+    "/books/{bookId}": {
+      "schema": {
+        "$ref": "#/entities/Book"
+      },
+      "description": "Stores information about books."
+    },
+    "/quizQuestions/{quizQuestionId}": {
+      "schema": {
+        "$ref": "#/entities/QuizQuestion"
+      },
+      "description": "Stores the quiz questions."
+    },
+    "/quiz_results/{quizResultId}": {
+      "schema": {
+        "$ref": "#/entities/QuizResult"
+      },
+      "description": "Stores the quiz results."
+    }
+  }
+}

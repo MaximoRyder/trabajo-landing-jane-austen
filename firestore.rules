@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /quiz_results/{document=**} {
+      // Allow public read (list and get) for the leaderboard
+      allow read: if true;
+    }
+    
+    match /quiz_results/{quizResultId} {
+      // Allow creation of a new score if the data is valid
+      allow create: if request.resource.data.playerName is string
+                      && request.resource.data.playerName.size() > 0
+                      && request.resource.data.playerName.size() <= 30
+                      && request.resource.data.score is number
+                      && request.resource.data.score >= 0
+                      && request.resource.data.score <= 10
+                      && request.resource.data.timeTaken is number
+                      && request.resource.data.timeTaken > 0
+                      && request.resource.data.submissionDate == request.time;
+      
+      // Nobody can update a score
+      allow update: if false;
+
+      // Only authenticated users (admins) can delete scores
+      allow delete: if request.auth != null;
+    }
+
+    // Other collections are read-only for now
+    match /authors/{authorId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /books/{bookId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /quizQuestions/{questionId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
